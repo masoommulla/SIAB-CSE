@@ -1,0 +1,51 @@
+# SIAB KLECET — Startup in a Box 2026 (Extended Reference)
+
+## Identity & Naming
+- **Primary Name**: SIAB KLECET — Startup in a Box 2026
+- **Accepted Abbreviations / Aliases**: SIAB, SIABCSE, SIAB CSE, Startup in a Box KLECET
+- **Organizers**: C-TEC & Coding Club, Department of Computer Science & Engineering (CSE)
+- **Host Institution**: KLE College of Engineering and Technology (KLECET), Chikodi, Karnataka 591201, India
+- **Tagline**: "One Problem. One Team. One Startup."
+- **Registration Status**: Closed (event held 26 November 2026, 9:00 AM – 7:00 PM IST)
+- **Last Updated**: 2026-12-23
+
+## Event Structure (5 Phases)
+1. **Phase 01 — Live Problem Statement Reveal**: Revealed exclusively on event day (26 November 2026) with branch-specific tracks (CSE, AI & DS, ECE, Mechanical, Civil, MBA, MCA) plus Open Innovation.
+2. **Phase 02 — Brainstorm & Build Your Startup**: Teams of 3–5 members brainstorm solutions, build a concept or prototype, and design a business model. AI tools are permitted.
+3. **Phase 03 — Judging Rubric**: Evaluated on Innovation & Novelty, Feasibility & Practical Solution, Problem-Solving Approach, Prototype Quality & Demo, and Business Potential & Presentation.
+4. **Phase 04 — Event Rules**: 3–5 members per team, one team per participant, zero plagiarism tolerance, adherence to event timeline, ₹150 registration fee per team.
+5. **Phase 05 — Final Pitch**: Teams pitch before a panel of judges for a ₹15,000+ prize pool and participation certificates.
+
+## Detailed Winner Records
+
+### 1st Place Champion — Grind (SIB-033)
+- **Problem**: Small vegetable farmers (1–5 acres) suffer heavy spoilage (over 30%) and distress sales because existing cold storages require bulk tonnage and long-term contracts.
+- **Solution**: Franchise micro-cold-storage network and app enabling crate-level hourly/daily booking with instant QR gate pass, live mandi price trend comparison, and direct B2B wholesaler bidding.
+- **Revenue Model**: Commission, Partner SaaS fee, B2B trade fee, ₹15–₹20 per crate/day.
+- **Tech Stack**: React.js, Tailwind CSS, Supabase (PostgreSQL), Live Mandi Price Engine, QR Gate Pass API.
+- **Team Members**: Kalmesh, Arahad, Sagar, Akshit, Darshan.
+- **Presentation**: /winners/1st_rank.pptx
+
+### 2nd Place (1st Runner Up) — We-nnovate (SIB-016)
+- **Problem**: Remote, rural, and disaster-affected areas lose cellular and internet connectivity, preventing voice communication during emergencies.
+- **Solution**: LifeLine LoRaVo — a low-cost, portable LoRa-based push-to-talk emergency voice messenger with a dedicated SOS broadcast button and multi-day battery life requiring no SIM, towers, Wi-Fi, or internet.
+- **Revenue Model**: B2C (₹2,500/device, ₹4,500/2-device kit), B2B/B2G bulk (₹1,800–₹2,000/unit), NGO/CSR village packages (₹50,000–₹1,00,000).
+- **Tech Stack**: ESP32, SX1278 LoRa modules, C/C++ (Arduino IDE), I2S audio protocols.
+- **Team Members**: Sharawil, Amruta, Atharva, Ashwini, Shreeya.
+- **Presentation**: /winners/2nd_rank.pptx
+
+### 3rd Place (2nd Runner Up) — Wireless Finger Gesture Controlled Device
+- **Problem**: Traditional computer mice limit mobility during presentations and media control.
+- **Solution**: Compact, rechargeable wearable controller using an ESP32-C3 Super Mini and MPU-6050 3-axis accelerometer/gyroscope to translate hand movements into wireless Bluetooth HID cursor commands with tactile left- and right-click buttons.
+- **Prototype Cost**: ₹700 total (ESP32 Super Mini ₹240, MPU-6050 ₹200, Li-Po Battery ₹100, buttons ₹110, strap ₹50).
+- **Tech Stack**: ESP32-C3 Super Mini, MPU-6050, Bluetooth HID, Tactile Push Buttons, Li-Po Battery.
+- **Team Members**: Swati Teradale (2KD25EC046), Prajwal Narute (2KD25EC021), Bhagyashree Gumate (2KD25EC013), Ashish Patil (2KD25EC010).
+- **Presentation**: /winners/3rd_rank.pptx
+
+## Venue & Infrastructure
+- **Campus**: KLE College of Engineering and Technology (KLECET), Chikodi, Karnataka
+- **Coordinates**: 16.4258° N, 74.5986° E
+- **Amenities**: Gigabit LAN & Wi-Fi, Mentorship & Jury Pitch space, 24/7 Power Backup
+
+## Source & Editorial Policy
+All winner records, team IDs, project descriptions, tech stacks, and cost breakdowns on this site are verified directly against the original presentation decks submitted by the winning teams at SIAB KLECET 2026. Contact organizers via the Contact section on the main page.

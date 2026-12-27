@@ -1,0 +1,694 @@
+"use client";
+
+import React, { useState, useEffect, useRef } from "react";
+import { useRouter } from "next/navigation";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Navbar from "@/components/Navbar";
+import CombinationLockCountdown from "@/components/CombinationLockCountdown";
+import { WebShotCard, WebShotButton } from "@/components/WebShotButton";
+import IdeathonSection from "@/components/IdeathonSection";
+import DatesWheelSection from "@/components/DatesWheelSection";
+import GuidelinesSection from "@/components/GuidelinesSection";
+import EventDetailsSection from "@/components/EventDetailsSection";
+import PrizeCards from "@/components/PrizeCards";
+import ValueCardsMarquee from "@/components/ValueCardsMarquee";
+import AssociationSection from "@/components/AssociationSection";
+import EditorialAbout from "@/components/EditorialAbout";
+import DomainsView from "@/components/DomainsView";
+import ContactSection from "@/components/ContactSection";
+import Footer from "@/components/Footer";
+import InitialLoader from "@/components/InitialLoader";
+import AppleSectionDivider from "@/components/ui/AppleSectionDivider";
+import { RevealHeading } from "@/components/ui/RevealHeading";
+import { MagicText } from "@/components/ui/MagicText";
+import { MagnetoText } from "@/components/ui/MagnetoText";
+import ProblemBookletNotification from "@/components/ProblemBookletNotification";
+import ImportantNotificationsSection from "@/components/ImportantNotificationsSection";
+import WinnersView from "@/components/WinnersView";
+import FaqSection from "@/components/FaqSection";
+
+export default function Home() {
+  const router = useRouter();
+  const [activeView, setActiveView] = useState<"main" | "domains" | "winners">("main");
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [showLoader, setShowLoader] = useState(false);
+
+  // Hero entrance animation refs
+  const headerRef = useRef<HTMLDivElement>(null);
+  const heroTitleRef = useRef<HTMLHeadingElement>(null);
+  const timerCardRef = useRef<HTMLDivElement>(null);
+  const heroImageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Check if initial loader has already been seen in this session or browser
+    const urlParams =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search)
+        : null;
+    const forceLoader = urlParams?.get("loader") === "true";
+
+    try {
+      localStorage.removeItem("startup_intro_shown");
+    } catch (e) {}
+
+    const hasSeen =
+      typeof window !== "undefined" &&
+      !forceLoader &&
+      sessionStorage.getItem("startup_intro_shown") === "true";
+
+    if (!hasSeen) {
+      document.documentElement.classList.add("loading-intro");
+      setShowLoader(true);
+      // Pre-set hero initial positions for post-loader entrance
+      if (headerRef.current) {
+        gsap.set(headerRef.current, { y: -160, opacity: 0 });
+      }
+      if (heroTitleRef.current) {
+        gsap.set(heroTitleRef.current, { yPercent: 125 });
+      }
+      if (heroImageRef.current) {
+        gsap.set(heroImageRef.current, { scale: 0.7, opacity: 0 });
+      }
+      if (timerCardRef.current) {
+        gsap.set(timerCardRef.current, { scaleX: 0.45, transformOrigin: "center center" });
+      }
+    } else {
+      document.documentElement.classList.remove("loading-intro");
+      setShowLoader(false);
+    }
+  }, []);
+
+  const startHeroEntrance = () => {
+    document.documentElement.classList.remove("loading-intro");
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 150);
+    // Trigger the hero entrance animation sequence - slowed down so it's clearly visible
+    const tl = gsap.timeline();
+
+    // 1. Header slides down slowly and smoothly from top
+    if (headerRef.current) {
+      tl.to(
+        headerRef.current,
+        {
+          y: 0,
+          opacity: 1,
+          duration: 2.2,
+          ease: "power2.out",
+        },
+        0
+      );
+    }
+
+    // 2. Hero title rises up smoothly from behind the mask (overflow-hidden)
+    if (heroTitleRef.current) {
+      tl.to(
+        heroTitleRef.current,
+        {
+          yPercent: 0,
+          duration: 2.2,
+          ease: "power3.out",
+          onComplete: () => {
+            if (heroTitleRef.current?.parentElement) {
+              heroTitleRef.current.parentElement.style.overflow = "visible";
+            }
+          },
+        },
+        0.25
+      );
+    }
+
+    // 3. Image asset grows smoothly from small to full size
+    if (heroImageRef.current) {
+      tl.to(
+        heroImageRef.current,
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 2.4,
+          ease: "power2.out",
+        },
+        0.35
+      );
+    }
+
+    // 4. Timer card grows horizontally left and right from square to pill
+    if (timerCardRef.current) {
+      tl.to(
+        timerCardRef.current,
+        {
+          scaleX: 1,
+          duration: 2.2,
+          ease: "power3.out",
+        },
+        0.45
+      );
+    }
+  };
+
+  const handleLoaderComplete = () => {
+    if (typeof document !== "undefined") {
+      document.documentElement.classList.remove("loading-intro");
+    }
+    setShowLoader(false);
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 200);
+  };
+
+  const openRegistration = (e?: React.MouseEvent) => {
+    if (e) e.preventDefault();
+    router.push("/closed");
+  };
+
+  const handleNavigate = (target: string) => {
+    if (target === "domains") {
+      transitionTo("domains");
+    } else if (target === "winners") {
+      transitionTo("winners");
+    } else {
+      if (activeView !== "main") {
+        transitionTo("main", target);
+      } else {
+        const el = document.getElementById(target);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        } else if (target === "home") {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+    }
+  };
+
+  const transitionTo = (newView: "main" | "domains" | "winners", scrollTarget?: string) => {
+    if (isTransitioning) return;
+    setIsTransitioning(true);
+
+    setTimeout(() => {
+      setActiveView(newView);
+      window.scrollTo({ top: 0, behavior: "auto" });
+
+      if (scrollTarget && newView === "main") {
+        setTimeout(() => {
+          const el = document.getElementById(scrollTarget);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth" });
+          }
+        }, 100);
+      }
+
+      setTimeout(() => {
+        setIsTransitioning(false);
+      }, 300);
+    }, 250);
+  };
+
+  useEffect(() => {
+    const revealElements = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [activeView]);
+
+
+
+  // Programmatic GSAP Layered Scroll-Based Reveal & Pinning
+  useEffect(() => {
+    if (activeView !== "main") return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 768px)", () => {
+      // Stage 2: In Association Choreography
+      // 1. Stationary at y: 120 while Why Participate bottom rolls up like a shutter and crosses heading
+      // 2. ONLY AFTER Why Participate crosses heading, smoothly moves to center (y: 0)
+      // 3. Liquid fill scrubs on all 4 cards from bottom to top while in center
+      // 4. Once filled, section REMAINS FIXED RIGHT THERE in center for a generous still scroll
+      // 5. Then Coordinators layer scrolls directly on top of it
+      const assocMover = document.getElementById("association-mover");
+      const assocTrack = document.getElementById("association-track");
+      const fills = document.querySelectorAll<HTMLElement>(".tap__fill");
+
+      if (assocMover && assocTrack) {
+        gsap.set(assocMover, { y: 120 });
+        if (fills.length) {
+          gsap.set(fills, { clipPath: "inset(100% 0% 0%)" });
+        }
+
+        const assocTl = gsap.timeline({
+          scrollTrigger: {
+            id: "association-choreography",
+            trigger: assocTrack,
+            start: "top top",
+            end: "bottom bottom",
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        // Phase 1: Strictly hold stationary at y: 120 while Why Participate bottom rolls up like a shutter and crosses heading
+        assocTl.fromTo(
+          assocMover,
+          { y: 120 },
+          { y: 120, duration: 0.32, ease: "none" },
+          0
+        );
+
+        // Phase 2: ONLY AFTER Why Participate crosses heading, move to exact center of screen (y: 0)
+        assocTl.to(
+          assocMover,
+          {
+            y: 0,
+            duration: 0.22,
+            ease: "power2.out",
+          },
+          0.32
+        );
+
+        // Phase 3: Liquid fill all 4 cards from bottom to top while in center
+        fills.forEach((fill, i) => {
+          assocTl.to(
+            fill,
+            {
+              clipPath: "inset(0% 0% 0%)",
+              duration: 0.16,
+              ease: "power2.out",
+            },
+            0.54 + i * 0.05
+          );
+        });
+
+        // Phase 4: Cards are 100% filled and STAY FIXED in center for a long, generous scroll so Contact is delayed
+        assocTl.to(
+          assocMover,
+          {
+            y: 0,
+            duration: 0.40,
+            ease: "none",
+          },
+          0.60
+        );
+      }
+    });
+
+    return () => {
+      mm.revert();
+      ScrollTrigger.getById("ev-details-choreography")?.kill();
+      ScrollTrigger.getById("association-choreography")?.kill();
+    };
+  }, [activeView]);
+
+  return (
+    <div
+      onContextMenu={(e) => {
+        if ((e.target as HTMLElement)?.tagName === "IMG") {
+          e.preventDefault();
+        }
+      }}
+      className="min-h-screen bg-white text-black flex flex-col font-body selection:bg-black selection:text-white"
+    >
+      {/* One-Time Initial Cinematic Loader */}
+      {showLoader && (
+        <InitialLoader
+          onStartHero={startHeroEntrance}
+          onComplete={handleLoaderComplete}
+        />
+      )}
+
+      {/* Dynamic Views: Domains */}
+      {activeView === "domains" && (
+        <DomainsView onBackToHome={() => transitionTo("main")} />
+      )}
+
+      {/* Dynamic Views: Winners */}
+      {activeView === "winners" && (
+        <WinnersView onBackToHome={() => transitionTo("main")} />
+      )}
+
+      {activeView === "main" && (
+        <main id="main-content" className="flex-grow">
+          {/* =========================================================================
+              SHARED GRID WRAPPER: Header + Hero share the continuous white tech grid
+              Mobile utilizes full screen (min-h-[100svh]), desktop remains normal
+             ========================================================================= */}
+          <div
+            id="hero-showcase-section"
+            className="relative bg-white hero-grid-light overflow-hidden min-h-[100svh] md:min-h-0 flex flex-col justify-between"
+          >
+            
+            {/* Simple Clean Full-Width Navbar over the shared grid (no z-index stacking context so VenomButton blends cleanly) */}
+            <div ref={headerRef} className="w-full relative flex-shrink-0">
+              <Navbar onNavigate={handleNavigate} onRegister={openRegistration} />
+              <ProblemBookletNotification />
+            </div>
+
+            {/* HERO SECTION */}
+            <section
+              id="home"
+              className="relative flex-1 flex flex-col justify-between items-center pt-2 sm:pt-4 md:pt-10 pb-0 overflow-hidden w-full"
+            >
+              {/* -------------------------------------------------------------
+                  Vertical Infinite Scroll on the Left Flank (Desktop & Tablet only - hidden on mobile)
+                  with top and bottom white smoke fades
+                 ------------------------------------------------------------- */}
+              <div className="hidden md:flex absolute left-2 sm:left-4 md:left-8 lg:left-12 top-6 sm:top-10 bottom-12 md:bottom-20 w-16 sm:w-20 md:w-24 overflow-hidden z-20 flex-col items-center pointer-events-none">
+                {/* Top White Smoke Fade */}
+                <div className="absolute top-0 inset-x-0 h-16 sm:h-24 bg-gradient-to-b from-white via-white/90 to-transparent z-10" />
+                
+                {/* Bottom White Smoke Fade */}
+                <div className="absolute bottom-0 inset-x-0 h-16 sm:h-24 bg-gradient-to-t from-white via-white/90 to-transparent z-10" />
+
+                {/* Vertical Scroller */}
+                <div className="animate-infinite-scroll-vertical flex flex-col items-center gap-6 sm:gap-8 pt-4">
+                  {[
+                    "/images/H-1.png",
+                    "/images/H-2.png",
+                    "/images/H-3.png",
+                    "/images/H-4.png",
+                    "/images/H-1.png",
+                    "/images/H-2.png",
+                    "/images/H-3.png",
+                    "/images/H-4.png",
+                    "/images/H-1.png",
+                    "/images/H-2.png",
+                    "/images/H-3.png",
+                    "/images/H-4.png",
+                  ].map((src, i) => (
+                    <div
+                      key={i}
+                      className="w-14 sm:w-16 md:w-20 protected-image opacity-85 hover:opacity-100 transition-opacity flex-shrink-0"
+                      onContextMenu={(e) => e.preventDefault()}
+                    >
+                      <img
+                        src={src}
+                        alt=""
+                        draggable={false}
+                        className="w-full h-auto object-contain drop-shadow-md select-none pointer-events-none"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="max-w-7xl mx-auto px-3 sm:px-6 text-center relative z-20 flex flex-col justify-between items-center w-full flex-1">
+                
+                {/* -------------------------------------------------------------
+                    Center Content: Title, Presents, Countdown (stay in middle on mobile)
+                   ------------------------------------------------------------- */}
+                <div className="flex flex-col items-center w-full my-auto md:my-0 md:pt-1 py-4 md:py-0">
+                  {/* Above title: C-TEC × Coding Club presents */}
+                  <p className="font-body text-[12px] sm:text-xs md:text-base text-neutral-600 font-bold tracking-wider uppercase mb-5 sm:mb-7 md:mb-9 lg:mb-12 z-30 px-3 text-center max-w-sm sm:max-w-md md:max-w-lg mx-auto">
+                    C-TEC &times; Coding Club presents
+                  </p>
+
+                  {/* Event Name: STARTUP IN A BOX (2 Lines: STARTUP IN A / BOX) with Codrops Magneto Letter Interaction */}
+                  <div className="overflow-visible py-4 sm:py-3 md:py-2 relative z-40 w-full flex justify-center">
+                    <h1
+                      ref={heroTitleRef}
+                      className="font-frijole text-[1.55rem] xs:text-[1.95rem] leading-[1.1] sm:text-4xl md:text-5xl lg:text-[5.2rem] xl:text-[6.2rem] text-black tracking-normal uppercase select-none my-1 drop-shadow-sm will-change-transform flex flex-col items-center gap-1.5 sm:gap-2.5 md:gap-3.5 overflow-visible relative z-40 text-center max-w-full px-2"
+                      style={{ fontFamily: "'Frijole', cursive" }}
+                    >
+                      <span className="sr-only">
+                        STARTUP IN A BOX 2026 — SIAB KLECET (SIABCSE)
+                      </span>
+                      <span aria-hidden="true" className="block overflow-visible">
+                        <MagnetoText text="STARTUP IN A" stretchScale={1.38} />
+                      </span>
+                      <span aria-hidden="true" className="block overflow-visible">
+                        <MagnetoText text="BOX" stretchScale={1.38} />
+                      </span>
+                    </h1>
+                  </div>
+
+                  {/* Small Minimalist Particle Countdown (enlarged & shifted downwards on mobile) */}
+                  <div
+                    ref={timerCardRef}
+                    className="w-full flex flex-col items-center mt-6 sm:mt-8 md:mt-3 mb-0 relative z-30 will-change-transform"
+                  >
+                    <div className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-4 sm:py-1.5 rounded-full bg-white/95 border border-neutral-300/80 shadow-sm backdrop-blur-md mb-3 max-w-[85%] sm:max-w-none origin-center">
+                      <span className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-black animate-ping" />
+                      <span className="font-mono text-[9.5px] xs:text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-neutral-800 font-bold whitespace-nowrap">
+                        Registration Closes 24th November 2026
+                      </span>
+                    </div>
+
+                    <WebShotCard reach={140} threads={5}>
+                      <div className="px-2 py-1 scale-95 sm:scale-100 md:scale-100 origin-top overflow-visible">
+                        <CombinationLockCountdown
+                          targetDate={new Date("2026-11-24T23:59:59+05:30").getTime()}
+                          className="mx-auto"
+                        />
+                      </div>
+                    </WebShotCard>
+                  </div>
+                </div>
+
+                {/* -------------------------------------------------------------
+                    Bottom Block (Mobile & Desktop): Marquee directly above H-B + Hero Image Asset
+                   ------------------------------------------------------------- */}
+                <div className="w-full flex flex-col items-center mt-auto pb-4 sm:pb-6 md:pb-0 md:translate-y-0">
+                  {/* Mobile Horizontal Infinite Scroll of H-1 to H-4 Assets: strictly equal gap from Timer Card above and H-B below */}
+                  <div className="block md:hidden w-full overflow-hidden py-1 my-6 sm:my-7 relative z-20 pointer-events-none select-none">
+                    {/* Left and right soft white gradient edge fades */}
+                    <div className="absolute left-0 inset-y-0 w-10 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+                    <div className="absolute right-0 inset-y-0 w-10 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+
+                    <div className="animate-infinite-scroll flex items-center gap-7 sm:gap-9 w-max">
+                      {[
+                        "/images/H-1.png",
+                        "/images/H-2.png",
+                        "/images/H-3.png",
+                        "/images/H-4.png",
+                        "/images/H-1.png",
+                        "/images/H-2.png",
+                        "/images/H-3.png",
+                        "/images/H-4.png",
+                        "/images/H-1.png",
+                        "/images/H-2.png",
+                        "/images/H-3.png",
+                        "/images/H-4.png",
+                        "/images/H-1.png",
+                        "/images/H-2.png",
+                        "/images/H-3.png",
+                        "/images/H-4.png",
+                      ].map((src, i) => (
+                        <div
+                          key={`mob-h-${i}`}
+                          className="w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 flex items-center justify-center opacity-95"
+                        >
+                          <img
+                            src={src}
+                            alt=""
+                            draggable={false}
+                            className="max-w-full max-h-full object-contain drop-shadow-md select-none pointer-events-none"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Hero Image Asset: H-B2 on Desktop / Tablet, H-B on Mobile */}
+                  <div
+                    ref={heroImageRef}
+                    className="w-full max-w-6xl mx-auto md:-mt-10 mb-0 flex justify-center relative z-10 px-2 sm:px-4 will-change-transform"
+                    onContextMenu={(e) => e.preventDefault()}
+                  >
+                    {/* Desktop / Tablet panoramic asset */}
+                    <img
+                      src="/images/H-B2.png"
+                      alt="Students collaborating at SIAB KLECET 2026 — Startup in a Box (SIABCSE) innovation challenge at KLE College of Engineering and Technology, Chikodi"
+                      draggable={false}
+                      className="hidden md:block w-full max-h-[300px] sm:max-h-[380px] md:max-h-[460px] object-contain drop-shadow-[0_15px_35px_rgba(0,0,0,0.08)] filter brightness-100 select-none pointer-events-none transition-transform duration-500 hover:scale-[1.01]"
+                    />
+
+                    {/* Mobile compact illustration asset: prominent, filling mobile screen bottom, natural spacing */}
+                    <img
+                      src="/images/H-B.png"
+                      alt="SIAB KLECET 2026 Startup in a Box student team illustration at KLECET Chikodi"
+                      draggable={false}
+                      className="block md:hidden w-full max-w-[420px] sm:max-w-xl mx-auto object-contain drop-shadow-[0_10px_25px_rgba(0,0,0,0.08)] filter brightness-100 select-none pointer-events-none mb-0 scale-[1.05] sm:scale-[1.10] md:scale-100 origin-bottom"
+                    />
+
+                    {/* Fog of white at the bottom of hero asset: ONLY on desktop panoramic asset */}
+                    <div className="hidden md:block absolute inset-x-0 bottom-0 h-24 md:h-32 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none" />
+                  </div>
+                </div>
+
+              </div>
+            </section>
+          </div>
+
+          {/* =========================================================================
+              IMPORTANT LIVE NOTIFICATIONS SECTION (Immediately below Hero)
+             ========================================================================= */}
+          <ImportantNotificationsSection />
+
+          {/* =========================================================================
+              2. EDITORIAL OPENING & EXPANDED BLACK ABOUT CARD (From Template with GSAP)
+             ========================================================================= */}
+          <EditorialAbout onNavigate={handleNavigate} onRegister={openRegistration} />
+
+          {/* =========================================================================
+              3. IDEATHON SECTION (GSAP Tags-Swing Animation)
+             ========================================================================= */}
+          <IdeathonSection onRegister={openRegistration} />
+
+          {/* =========================================================================
+              4. IMPORTANT DATES (Rotating Milestones Wheel)
+             ========================================================================= */}
+          <DatesWheelSection />
+
+          {/* =========================================================================
+              5. GENERAL GUIDELINES (Expanding Photo Card + Stage Lines)
+              Overlaps Event Details underneath (md:-mb-[100vh]) so Event Details is ALREADY there
+             ========================================================================= */}
+          <div className="relative z-20">
+            <GuidelinesSection />
+          </div>
+
+          {/* =========================================================================
+              LAYER 1: EVENT DETAILS & VENUE (Horizontal Scroll Showcase)
+              Pins on desktop to scroll horizontally from Venue -> Rules, then resumes vertical scroll
+             ========================================================================= */}
+          <EventDetailsSection
+            onExploreDomains={() => handleNavigate("domains")}
+            onRegister={openRegistration}
+          />
+
+          {/* =========================================================================
+              LAYER 2: WHY PARTICIPATE (Black section scrolls directly ON TOP of fixed Rules slide;
+              overlaps In Association underneath it)
+             ========================================================================= */}
+          <div id="why-layer" className="relative z-30 w-full lg:-mt-[100vh] md:-mb-[100vh]">
+            {/* Seamless Top Apple Divider: transparent background so Apple cutout is clearly visible */}
+            <AppleSectionDivider direction="top" className="-mb-1" />
+
+            <section id="why" className="page py-16 sm:py-24 bg-black text-white relative overflow-hidden -mt-1">
+              {/* Ambient Background Lighting */}
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(255,255,255,0.05)_0%,transparent_60%)] pointer-events-none" />
+
+              <div className="max-w-7xl mx-auto px-6 relative z-10 why-text-content">
+                <div className="text-center max-w-3xl md:max-w-5xl lg:max-w-6xl mx-auto mb-8">
+                  <span className="font-mono text-xs sm:text-sm uppercase tracking-widest text-neutral-400 font-bold block mb-2">
+                    Prizes &amp; Perks
+                  </span>
+                  <div className="my-3 flex justify-center">
+                    <h2 className="font-display text-[2.1rem] sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl text-white tracking-normal sm:tracking-wider uppercase leading-tight sm:leading-none select-none break-words md:whitespace-nowrap">
+                      Why Participate?
+                    </h2>
+                  </div>
+                </div>
+
+                <p className="text-neutral-300 text-base md:text-lg lg:text-xl md:leading-relaxed text-justify max-w-4xl lg:max-w-5xl mx-auto mb-16 font-normal">
+                  Startup in a Box is more than a competition — it&apos;s a journey of building something real in one day. Showcase your innovative thinking, experience the thrill of building a startup, and develop teamwork and entrepreneurial skills. Present your ideas before a judging panel, compete for the ₹15,000+ prize pool, and walk away with a participation certificate. Think beyond the classroom. Innovate beyond boundaries.
+                </p>
+
+                {/* Prize Cards with Orbital Ray & Scanning Dot Effect */}
+                <PrizeCards />
+
+                {/* Editorial Event Status Ledger (Matches Monochrome Theme) */}
+                <div className="mt-14 sm:mt-16 mb-2 relative border border-white/20 bg-black/90">
+                  {/* Top bracket status strip */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-5 sm:px-8 py-2.5 border-b border-white/15 bg-white/[0.03]">
+                    <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-300">
+                      <span className="w-1.5 h-1.5 bg-white inline-block" />
+                      <span>[ Status &bull; Registrations Closed ]</span>
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+                      Prize Pool &bull; ₹15,000+
+                    </span>
+                  </div>
+
+                  {/* Body row */}
+                  <div className="px-5 py-6 sm:px-8 sm:py-8 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div className="text-left space-y-2 max-w-2xl">
+                      <h3 className="font-display text-xl sm:text-2xl md:text-3xl text-white uppercase tracking-wider leading-tight">
+                        Event Day &mdash; 26th November 2026 &bull; 9:00 AM
+                      </h3>
+                      <p className="font-body text-neutral-400 text-xs sm:text-sm leading-relaxed">
+                        Registrations are now closed. All registered teams, be ready on event day with your ideas and energy &mdash; all the best!
+                      </p>
+                    </div>
+
+                    <div className="w-full lg:w-auto shrink-0">
+                      <WebShotButton
+                        size="md"
+                        shape="square"
+                        color="#ffffff"
+                        inkColor="#ffffff"
+                        onClick={openRegistration}
+                        className="font-mono text-xs sm:text-sm font-bold uppercase tracking-wider h-12 px-8 cursor-pointer rounded-none border border-white bg-white text-black w-full lg:w-auto flex items-center justify-center flex-shrink-0"
+                      >
+                        <span>Registration Closed</span>
+                      </WebShotButton>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Overheard-style Infinite Horizontal Marquee Cards with White Borders & White Text */}
+              <ValueCardsMarquee />
+            </section>
+
+            {/* Seamless Bottom Apple Divider: rolls off like shutter to reveal In Association */}
+            <AppleSectionDivider direction="bottom" className="-mt-1" />
+          </div>
+
+          {/* =========================================================================
+              LAYER 3: IN ASSOCIATION WITH (Sitting underneath Why Participate;
+              shutter reveal, moves to center, cards liquid fill, holds fixed, Contact rolls over)
+             ========================================================================= */}
+          <div id="association-track" className="relative z-20 w-full bg-white h-auto md:h-[460vh]">
+            <div
+              id="association-stage"
+              className="w-full h-auto md:h-screen md:sticky md:top-0 flex flex-col justify-center items-center bg-white overflow-hidden"
+            >
+              <div
+                id="association-mover"
+                className="w-full flex flex-col justify-center items-center will-change-transform"
+              >
+                <AssociationSection />
+              </div>
+            </div>
+          </div>
+
+          {/* =========================================================================
+              LAYER 4: CONTACT & QUERY (Black section scrolls directly ON TOP of In Association;
+              overlaps Footer underneath it)
+             ========================================================================= */}
+          <div id="coordinators-layer" className="relative z-30 w-full md:-mt-[100vh]">
+            {/* Seamless Top Apple Divider: transparent background so cutout is clearly visible */}
+            <AppleSectionDivider direction="top" className="-mb-1" />
+
+            <ContactSection />
+
+            {/* Seamless Bottom Apple Divider: stops scrolling when it reaches top 0 */}
+            <div id="coordinators-bottom-bar" className="w-full relative z-30">
+              <AppleSectionDivider direction="bottom" bgWhite className="-mt-1" />
+            </div>
+          </div>
+
+          {/* =========================================================================
+              LAYER 5: OFFICIAL REFERENCE / FAQ (AEO + GEO) & FOOTER
+             ========================================================================= */}
+          <div id="footer-curtain-container" className="relative z-10 w-full bg-white">
+            <FaqSection />
+            <Footer onNavigate={handleNavigate} onRegister={openRegistration} />
+          </div>
+        </main>
+      )}
+    </div>
+  );
+}

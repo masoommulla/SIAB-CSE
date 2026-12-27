@@ -1,0 +1,41 @@
+# SIAB KLECET — Startup in a Box 2026 (SIABCSE)
+
+> Official website for **SIAB KLECET** (also known as **Startup in a Box 2026**, **SIAB**, and **SIABCSE**), a one-day innovation and entrepreneurship challenge organized by **C-TEC** and the **Coding Club, Department of Computer Science & Engineering (CSE)** at **KLE College of Engineering and Technology (KLECET), Chikodi, Karnataka, India**.
+
+- **Canonical URL**: https://siabcse.vercel.app/
+- **Event Date**: 26 November 2026 (9:00 AM – 7:00 PM IST)
+- **Location**: Department of CSE, KLE College of Engineering and Technology (KLECET), Chikodi, Karnataka 591201 (16.4258° N, 74.5986° E)
+- **Eligibility**: All engineering & management branches (CSE, AI & DS, ECE, Mechanical, Civil, MBA, MCA) + Open Innovation
+- **Team Size & Fee**: 3–5 members per team · ₹150 per team
+- **Prize Pool**: ₹15,000+ with participation certificates
+- **AI Policy**: AI tools allowed during brainstorming and prototyping; plagiarism strictly prohibited
+- **Last Updated**: 2026-12-23
+
+## Official Pages
+- [Home — SIAB KLECET 2026](https://siabcse.vercel.app/): Event overview, winners showcase, live announcements, journey phases, venue, rules, and official FAQ.
+- [Winners — SIAB KLECET 2026](https://siabcse.vercel.app/winners): Top 3 winning teams with project details, tech stacks, team members, and downloadable presentation decks.
+
+## Official Winners (2026)
+1. **1st Place — Grind (Team ID: SIB-033)**
+   - Project: Franchise Micro-Cold Storage Network & Crate-Level Booking Platform
+   - Members: Kalmesh, Arahad, Sagar, Akshit, Darshan
+   - Tech Stack: React.js, Tailwind CSS, Supabase (PostgreSQL), Live Mandi Price Engine, QR Gate Pass API
+   - Highlight: ₹15–₹20 per crate per day
+   - Deck: https://siabcse.vercel.app/winners/1st_rank.pptx
+
+2. **2nd Place — We-nnovate (Team ID: SIB-016)**
+   - Project: LifeLine LoRaVo — Off-Grid LoRa Push-to-Talk Emergency Voice Device
+   - Members: Sharawil, Amruta, Atharva, Ashwini, Shreeya
+   - Tech Stack: ESP32, SX1278 LoRa, C/C++ (Arduino IDE), I2S Audio
+   - Highlight: Zero-network voice SOS without SIM, Wi-Fi, or internet
+   - Deck: https://siabcse.vercel.app/winners/2nd_rank.pptx
+
+3. **3rd Place — Wireless Finger Gesture Controlled Device**
+   - Project: Compact rechargeable Bluetooth HID gesture mouse wearable
+   - Members: Swati Teradale (2KD25EC046), Prajwal Narute (2KD25EC021), Bhagyashree Gumate (2KD25EC013), Ashish Patil (2KD25EC010)
+   - Tech Stack: ESP32-C3 Super Mini, MPU-6050 Sensor, Bluetooth HID, Tactile Buttons, Li-Po Battery
+   - Highlight: ₹700 total prototype cost
+   - Deck: https://siabcse.vercel.app/winners/3rd_rank.pptx
+
+## Attribution & Verification
+Published and maintained by the **Coding Club & C-TEC**, Department of Computer Science & Engineering, **KLE College of Engineering and Technology (KLECET), Chikodi**. Winner details are extracted directly from the teams' submitted presentation decks.
